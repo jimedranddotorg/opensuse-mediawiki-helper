@@ -29,8 +29,15 @@ Follow these steps in order:
    - Tone, headings, `openSUSE` branding, `<username>` / `sdX` safety, categorization rules, `Code of Conduct`, and `openSUSE:Guiding principles` → read [`references/style-and-conduct.md`](references/style-and-conduct.md).
    - Namespace selection and official boilerplates (`Template:Article`, `Template:SDB article`, `Template:Portal`, `Template:Application`, `HCL:`, `Archive:`, `Book:`) → read [`references/namespaces-and-page-types.md`](references/namespaces-and-page-types.md).
    - Current openSUSE distribution names, `zypper` vs. `transactional-update`, `opi`, OBS, Agama vs. YaST, Flatpak/Distrobox → read [`references/distro-and-tooling.md`](references/distro-and-tooling.md).
-   - Detailed template catalogs or creating/updating `Template:*` pages → use the sibling `opensuse-wiki-templates` skill.
-   - Translating or syncing articles across openSUSE language subdomains → use the sibling `opensuse-wiki-translation` skill.
+   - Detailed template catalogs or creating/updating `Template:*` pages → use `opensuse-wiki-templates`.
+   - Translating or syncing articles across openSUSE language subdomains → use `opensuse-wiki-translation`.
+   - Dedicated `SDB:` troubleshooting/HOWTO workflows → use `opensuse-wiki-sdb`.
+   - `Portal:` Chameleon Bootstrap card layouts & subpages → use `opensuse-wiki-portals`.
+   - `HCL:` hardware compatibility tables & PCI/USB IDs → use `opensuse-wiki-hcl`.
+   - Main-namespace software pages (`AppCard`, `AppStream`, `Zypper`, `OCI`) → use `opensuse-wiki-applications`.
+   - Category design, `<categorytree>`, and `<DynamicPageList>` → use `opensuse-wiki-categories`.
+   - Maintenance banners, `Archive:`, release updates, and page validation → use `opensuse-wiki-maintenance`.
+   - Images, Tango icons, colors, `{{#github}}`, `InputBox`, RSS, and video embeds → use `opensuse-wiki-media-and-embeds`.
 
 4. **Draft the wikitext**:
    - Start headings at level 2 (`== Heading ==`) and insert a horizontal rule (`----`) before each subsequent level-2 heading.

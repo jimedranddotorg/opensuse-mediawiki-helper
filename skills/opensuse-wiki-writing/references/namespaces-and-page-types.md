@@ -200,7 +200,7 @@ __NOTOC__ __NOEDITSECTION__
 ```
 
 ### 5. HCL Hardware Page (`HCL:`)
-Use a clean `wikitable` or Bootstrap `table table-striped table-bordered` listing Vendor, Model, Interface/Chipset, openSUSE Release tested, Status (Working / Partial / Unsupported), Kernel/Driver notes, and relevant `{{Bug|...}}` or `[[SDB:...]]` links. End with `[[Category:HCL]]` (and a device subcategory if verified).
+Use a clean `wikitable` or Bootstrap `table table-striped table-bordered` listing Vendor, Model, Interface/Chipset, openSUSE Release tested, Status (Working / Partial / Unsupported), Kernel/Driver notes, and relevant `{{Bug|...}}` or `[[SDB:...]]` links. End with `[[Category:Hardware]]` (note: `Category:HCL` does not exist on `en.opensuse.org`).
 
 ### 6. Project / Team Page (`openSUSE:`)
 Often includes a team navbar (`{{Community navbar}}` or `{{Navbar}}`), `{{Intro}}`, `== Communication ==` with `=== Team members ===` (alphabetical `* {{User|Username}}`) and `=== Mailing list ===` (`{{Mailinglist|listname|Description}}`), plus `[[Category:openSUSE project]]` or a team-specific category.
