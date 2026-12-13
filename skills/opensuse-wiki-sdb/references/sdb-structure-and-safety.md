@@ -4,9 +4,7 @@ Distilled from live `SDB:Howto`, `Template:SDB article`, `Help:Style`, and `Cate
 
 ## Standard SDB Structures (`SDB:Howto`)
 
-Use one of two official patterns:
-
-### Pattern A: Task / HOWTO (`Situation → Procedure → See also`)
+### Pattern A: Task / HOWTO (`Situation -> Procedure -> See also`)
 ```wikitext
 {{SDB navbar}}
 {{Knowledge|
@@ -22,7 +20,7 @@ Use one of two official patterns:
 One-sentence scope summary stating what this guide solves.
 
 == Situation ==
-Describe the task, setup, or environment concisely.
+Describe the task, setup, or environment briefly.
 
 ----
 
@@ -50,7 +48,7 @@ On immutable openSUSE systems, install base packages inside a transactional snap
 [[Category:SDB:HOWTOs]]
 ```
 
-### Pattern B: Troubleshooting (`Symptom → Cause → Solution → See also`)
+### Pattern B: Troubleshooting (`Symptom -> Cause -> Solution -> See also`)
 ```wikitext
 {{SDB navbar}}
 {{Knowledge|
@@ -68,7 +66,7 @@ Exact error message or observable failure.
 ----
 
 == Cause ==
-Concise explanation of why the failure happens.
+Short explanation of why the failure happens.
 
 ----
 
@@ -87,16 +85,16 @@ Concise explanation of why the failure happens.
 
 ## Root-Command & Third-Party Repo Safety
 
-- **Storage devices**: Always use `/dev/sdX` (capital `X`) or `/dev/nvmeXnY`, never `/dev/sda` or `/dev/nvme0n1`. Blind copy-paste must fail harmlessly with "No such file or directory".
-- **User paths**: Use `<code>/home/&lt;username&gt;</code>` and remind the reader to substitute `<username>`.
-- **Pipe escaping in shell templates**: Escape `|` as `{{!}}` inside `{{Usershell|...}}` and `{{Rootshell|...}}` (e.g., `{{Usershell|command=lspci -nn {{!}} grep -i vga}}`). For long pipelines or multi-line scripts, prefer `<syntaxhighlight lang="bash">`.
-- **Destructive warnings**: Place `{{Warning|...}}` directly above any `dd`, `mkfs`, `fdisk`, `wipefs`, `rm -rf`, or partition/bootloader command.
-- **Third-party OBS / Packman / `opi` disclaimer**: Explicitly note when a step adds an unsupported community or third-party repository (`home:*`, Packman, `opi codecs`) and mention `--allow-vendor-change` implications.
-- **Modern CLI over deprecated commands**: Prefer `systemctl`, `journalctl`, `firewall-cmd`, `nmcli`, `ip`, `zypper`, and `transactional-update` over legacy `rc*`, `chkconfig`, `SuSEfirewall2`, and `ifconfig`.
+- **Storage devices**: Use `/dev/sdX` (capital `X`) or `/dev/nvmeXnY`, never `/dev/sda` or `/dev/nvme0n1`. Blind copy-paste should fail harmlessly with "No such file or directory".
+- **User paths**: Write `<code>/home/&lt;username&gt;</code>` and remind the reader to substitute `<username>`.
+- **Pipe escaping in shell templates**: Escape `|` as `{{!}}` inside `{{Usershell|...}}` and `{{Rootshell|...}}` (e.g., `{{Usershell|command=lspci -nn {{!}} grep -i vga}}`). For multi-line scripts or long pipelines, use `<syntaxhighlight lang="bash">`.
+- **Destructive warnings**: Put `{{Warning|...}}` directly above any `dd`, `mkfs`, `fdisk`, `wipefs`, `rm -rf`, or partition/bootloader command.
+- **Third-party OBS / Packman / `opi` disclaimer**: State clearly when a step adds an unsupported community or third-party repository (`home:*`, Packman, `opi codecs`) and note `--allow-vendor-change` side effects.
+- **Modern CLI over deprecated commands**: Use `systemctl`, `journalctl`, `firewall-cmd`, `nmcli`, `ip`, `zypper`, and `transactional-update` instead of `rc*`, `chkconfig`, `SuSEfirewall2`, and `ifconfig`.
 
 ## `Category:SDB` Taxonomy
 
-Verify exact subcategory names via `wiki_lookup.py categories "SDB"` before adding. Common verified patterns:
-- `[[Category:SDB:HOWTOs]]` — general how-to guides
-- Topic subcategories (`[[Category:SDB:Networking]]`, `[[Category:SDB:Hardware]]`, `[[Category:SDB:Installation]]`, `[[Category:SDB:Audio and video]]`, etc. — always check live before using).
-- `Category:SDB` itself is a parent container under `Category:Support` — place articles in specific `SDB:*` subcategories rather than dumping everything into `Category:SDB`.
+Check exact subcategory names via `wiki_lookup.py categories "SDB"` before adding them:
+- `[[Category:SDB:HOWTOs]]`: general how-to guides.
+- Topic subcategories (`[[Category:SDB:Networking]]`, `[[Category:SDB:Hardware]]`, `[[Category:SDB:Installation]]`, `[[Category:SDB:Audio and video]]`, etc.; verify live before using).
+- `Category:SDB` is a parent container under `Category:Support`. Place articles into specific `SDB:*` subcategories rather than dumping everything into `Category:SDB`.

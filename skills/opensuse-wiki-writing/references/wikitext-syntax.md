@@ -5,8 +5,8 @@ Self-contained reference for **MediaWiki 1.37.6** running the **Chameleon** (Boo
 ## Core Wikitext Markup
 
 ### Headings & Horizontal Rules
-- Start section headings at level 2 (`==`). Level 1 (`=`) duplicates the article title and is forbidden by `Help:Style`.
-- Put `----` on its own line before each subsequent level-2 section heading to separate major sections cleanly.
+- Start section headings at level 2 (`==`). Level 1 (`=`) duplicates the page title and is disallowed by `Help:Style`.
+- Place `----` on its own line before each subsequent level-2 heading to separate major sections.
 - Never place links (`[[...]]`) inside headings; link the term on first mention in the section body.
 
 ```wikitext
@@ -22,8 +22,8 @@ Self-contained reference for **MediaWiki 1.37.6** running the **Chameleon** (Boo
 ### Text Formatting & Inline Code
 - Bold: `'''bold'''` | Italic: `''italic''` | Bold italic: `'''''bold italic'''''`
 - Inline paths, keys, filenames, packages: `<code>/etc/zypp/zypp.conf</code>`, `<code>F5</code>`, `<code>Tab</code>`
-- Escape wiki markup literally: `<nowiki>{{Info|example}}</nowiki>`
-- Invisible editorial comments (never visible to readers): `<!-- Editorial note for wiki editors -->`
+- Literal wiki markup: `<nowiki>{{Info|example}}</nowiki>`
+- Invisible editorial comments: `<!-- Note for wiki editors -->`
 
 ### Lists & Definitions
 - Bullet list: `* item` (`** nested`)
@@ -33,20 +33,19 @@ Self-contained reference for **MediaWiki 1.37.6** running the **Chameleon** (Boo
   ; Term
   : Definition text
   ```
-- Indented continuation line inside a list item uses `:` or keeps block elements cleanly aligned without breaking numbering.
 
 ### Links
 - Internal link: `[[Page title]]` or piped `[[Page title|Display label]]`
 - Section link: `[[Help:Style#Headings|heading rules]]`
 - Namespace link: `[[SDB:NVIDIA drivers|NVIDIA drivers]]`, `[[Portal:Tumbleweed|Tumbleweed Portal]]`
-- Link to a category *without* adding the current page to it (leading colon!): `[[:Category:SDB:HOWTOs|HOWTOs]]`
-- Link to a file page without embedding: `[[:File:Example.png]]`
-- External link: `[https://doc.opensuse.org/ openSUSE Documentation]` (single brackets, space separating URL and label)
-- Interwiki link to Wikipedia (inline): `[[wikipedia:Btrfs|Btrfs]]`
-- Redirect page (must be on line 1): `#REDIRECT [[Target Page]]`
+- Category link without adding the current page to that category (leading colon): `[[:Category:SDB:HOWTOs|HOWTOs]]`
+- File page link without embedding: `[[:File:Example.png]]`
+- External link: `[https://doc.opensuse.org/ openSUSE Documentation]`
+- Wikipedia interwiki link: `[[wikipedia:Btrfs|Btrfs]]`
+- Redirect (line 1 only): `#REDIRECT [[Target Page]]`
 
 ### Tables
-Standard MediaWiki `wikitable` or Bootstrap 4.1 classes provided by the Chameleon skin (`table table-striped table-bordered`):
+Standard MediaWiki `wikitable` or Bootstrap 4.1 classes provided by Chameleon (`table table-striped table-bordered`):
 
 ```wikitext
 {| class="wikitable"
@@ -59,7 +58,7 @@ Standard MediaWiki `wikitable` or Bootstrap 4.1 classes provided by the Chameleo
 |}
 ```
 
-Bootstrap-styled table (used on `Help:Colors` and modern openSUSE pages):
+Bootstrap-styled table (used on `Help:Colors` and newer openSUSE pages):
 ```wikitext
 {| class="table table-striped table-bordered"
 |- class="thead-light"
@@ -72,57 +71,57 @@ Bootstrap-styled table (used on `Help:Colors` and modern openSUSE pages):
 ```
 
 ### Files & Images
-- Embed image: `[[File:Screenshot.png|thumb|right|300px|Caption text]]`
-- Centered full image: `[[File:Diagram.png|center]]`
-- Decorative icon (unclickable): `[[File:Icon-info.png|32px|link=]]`
-- Image format rules (`Help:Style`): PNG for diagrams/icons/flat-color graphics, JPEG for photos, animated GIF for animations.
-- Note: Old revisions of articles display the *latest* version of an embedded file unless the filename changes.
+- Thumbnail: `[[File:Screenshot.png|thumb|right|300px|Caption text]]`
+- Centered diagram: `[[File:Diagram.png|center]]`
+- Decorative unclickable icon: `[[File:Icon-info.png|32px|link=]]`
+- Formats (`Help:Style`): PNG for diagrams/icons/flat-color graphics, JPEG for photos, animated GIF for animations.
+- Old article revisions still display the latest version of an embedded file unless the filename changes.
 
 ### Magic Words & Behavior Switches
-- `__TOC__` — place Table of Contents at a specific location (common after `{{Intro}}` / `{{Knowledge}}`).
-- `__NOTOC__` — suppress TOC (common on Portals and pages using `{{Special info}}`).
-- `__NOEDITSECTION__` — hide section `[edit]` links (used on `Portal:` pages).
-- `__NOTITLE__` — provided by the installed `No title` extension to hide the default page title.
-- `{{DISPLAYTITLE:...}}` — override display title (prefer `{{Lowercase title}}` for `openSUSE...` titles).
-- `{{PAGENAME}}`, `{{FULLPAGENAME}}`, `{{NAMESPACE}}`, `{{TALKPAGENAME}}` — current page context variables.
+- `__TOC__`: place the Table of Contents at a specific position (often after `{{Intro}}` / `{{Knowledge}}`).
+- `__NOTOC__`: hide the TOC (used on Portals and pages with `{{Special info}}`).
+- `__NOEDITSECTION__`: hide section `[edit]` links (used on `Portal:` pages).
+- `__NOTITLE__`: provided by the `No title` extension to hide the default page title.
+- `{{DISPLAYTITLE:...}}`: override display title (use `{{Lowercase title}}` for `openSUSE...` titles).
+- `{{PAGENAME}}`, `{{FULLPAGENAME}}`, `{{NAMESPACE}}`, `{{TALKPAGENAME}}`: page context variables.
 
 ### Categories & Sort Keys
-Place at the very bottom of the article, one category per line:
+Put categories at the bottom of the page, one per line:
 ```wikitext
 [[Category:SDB:Networking]]
 [[Category:Distribution]]
 ```
-Optional sort key (e.g., on portals): `[[Category:Portals|{{PAGENAME}}]]`
+Optional sort key (common on portals): `[[Category:Portals|{{PAGENAME}}]]`
 
 ---
 
 ## Verified Installed Extensions on `en.opensuse.org`
 
-Verified against `en.opensuse.org/api.php?action=query&meta=siteinfo&siprop=extensions`:
+Checked via `en.opensuse.org/api.php?action=query&meta=siteinfo&siprop=extensions`:
 
 | Extension | Usage on openSUSE Wiki |
 | :--- | :--- |
-| **SyntaxHighlight** | `<syntaxhighlight lang="bash">...</syntaxhighlight>`, `<syntaxhighlight lang="ini">...</syntaxhighlight>`, `<syntaxhighlight lang="xml">...</syntaxhighlight>`, inline `inline` attribute. Preferred for multi-line config files and code blocks. |
-| **ParserFunctions** | `{{#if:}}`, `{{#ifeq:}}`, `{{#switch:}}`, `{{#expr:}}`, `{{#time:}}`. Primary logic engine for templates. |
-| **Chameleon** (Bootstrap 4.1) | Enables Bootstrap 4.1 grid/cards/alerts (`<div class="row">`, `<div class="col-md-8">`, `class="table table-striped"`, `{{Card}}`, `{{Alert}}`). |
-| **CategoryTree** | `<categorytree>SDB</categorytree>` to render interactive category hierarchies. |
-| **DynamicPageList** | `<DynamicPageList>` for auto-updated category-based article lists. |
-| **GitHub** | `{{#github:README.md|openSUSE/geekodoc|develop}}` to transclude files from GitHub repositories (`Help:GitHub inclusion`). |
+| **SyntaxHighlight** | `<syntaxhighlight lang="bash">...</syntaxhighlight>`, `ini`, `xml`, or `inline` attribute. Preferred for multi-line config files and scripts. |
+| **ParserFunctions** | `{{#if:}}`, `{{#ifeq:}}`, `{{#switch:}}`, `{{#expr:}}`, `{{#time:}}`. Primary template logic engine. |
+| **Chameleon** (Bootstrap 4.1) | Bootstrap 4.1 grid, cards, tables, and alerts (`<div class="row">`, `<div class="col-md-8">`, `table table-striped`, `{{Card}}`, `{{Alert}}`). |
+| **CategoryTree** | `<categorytree>SDB</categorytree>` for expandable category trees. |
+| **DynamicPageList** | `<DynamicPageList>` for auto-updated category listings. |
+| **GitHub** | `{{#github:README.md|openSUSE/geekodoc|develop}}` to include files from GitHub repos (`Help:GitHub inclusion`). |
 | **InputBox** | `<inputbox>type=search</inputbox>` or `type=create` (`Help:InputBox`). |
-| **MultiBoilerplate** | Editor dropdown for loading standard boilerplates (`Template:Article`, `Template:SDB article`, `Template:Portal`, `Template:Application`). |
-| **No title** | `__NOTITLE__` magic word to hide page title header. |
+| **MultiBoilerplate** | Editor dropdown for loading `Template:Article`, `Template:SDB article`, `Template:Portal`, `Template:Application`. |
+| **No title** | `__NOTITLE__` magic word to hide the page title header. |
 | **Interwiki** | Cross-wiki linking across openSUSE language subdomains and external wikis. |
 | **RSS feed** | `<rss>...</rss>` for portal news feeds (`Help:RSS feeds`). |
 | **VideoFlash** | Embedding supported video players (`Help:Video`). |
 
 ## Extensions Explicitly ABSENT on `en.opensuse.org`
 
-Do **not** use syntax from these extensions — they are not installed on `en.opensuse.org` and will render broken raw markup:
+Avoid markup from these extensions; none of them are installed on `en.opensuse.org` and they render raw broken tags:
 
 | Absent Extension | Broken Syntax to Avoid | openSUSE Wiki Alternative |
 | :--- | :--- | :--- |
-| **Cite** | `<ref>...</ref>`, `<references/>`, `{{reflist}}`, `{{cite web}}`, `{{cite book}}` | Use inline external links `[https://example.org Source title]` or list references under `== External links ==` / `== See also ==`. |
-| **Scribunto** | `{{#invoke:...}}`, `Module:*` Lua modules | Use `ParserFunctions` (`{{#if:}}`, `{{#switch:}}`) in wikitext templates. |
-| **Translate** | `<translate>`, `<languages/>`, `<!--T:1-->` | Use separate language subdomains (`de.opensuse.org`, `es.opensuse.org`, etc.) and interwiki links (`{{IW}}` or `[[de:...]]`). |
-| **TemplateStyles** | `<templatestyles src="..."/>` | Use Bootstrap 4.1 classes (Chameleon) or minimal inline `style="..."` per `Help:Template`. |
-| **VisualEditor** | VisualEditor-only TemplateData assumptions | Write clean, human-readable wikitext; document templates on `Template:Name/doc`. |
+| **Cite** | `<ref>...</ref>`, `<references/>`, `{{reflist}}`, `{{cite web}}`, `{{cite book}}` | Inline external links `[https://example.org Source title]` or entries under `== External links ==` / `== See also ==`. |
+| **Scribunto** | `{{#invoke:...}}`, `Module:*` Lua modules | `ParserFunctions` (`{{#if:}}`, `{{#switch:}}`) inside wikitext templates. |
+| **Translate** | `<translate>`, `<languages/>`, `<!--T:1-->` | Separate language subdomains (`de.opensuse.org`, `es.opensuse.org`, etc.) linked with `{{IW}}` or `[[de:...]]`. |
+| **TemplateStyles** | `<templatestyles src="..."/>` | Chameleon Bootstrap 4.1 classes or minimal inline `style="..."`. |
+| **VisualEditor** | VisualEditor-only TemplateData assumptions | Plain wikitext documented on `Template:Name/doc`. |

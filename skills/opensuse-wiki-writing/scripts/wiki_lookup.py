@@ -48,6 +48,16 @@ MAGIC_WORDS_AND_PARSER_FUNCS = {
     "urlencode", "anchorencode", "ns", "formatnum", "padleft", "padright",
 }
 
+CHATBOT_WRAPPERS = (
+    r"^\s*(?:sure,\s*here|certainly!|here\s+is\s+the\s+|i\s+hope\s+this\s+helps|let\s+me\s+know\s+if\s+you)",
+)
+
+AI_SLOP_WORDS = (
+    "delve", "tapestry", "testament", "pivotal", "seamless", "comprehensive",
+    "robust", "leverage", "embark", "elevate", "in conclusion", "furthermore",
+    "moreover",
+)
+
 
 def api_url(lang: str) -> str:
     lang = lang.strip().lower()
@@ -271,14 +281,32 @@ def cmd_lint(args: argparse.Namespace) -> int:
     if not re.search(r"\[\[\s*Category\s*:", stripped, flags=re.IGNORECASE):
         warnings.append("No [[Category:...]] found; Help:Category expects every article to belong to at least one category.")
 
-    # 8. Forbidden Wikipedia-only templates
+    # 8. Chatbot wrappers and AI-slop tells
+    for lineno, line in enumerate(text.splitlines(), 1):
+        for pat in CHATBOT_WRAPPERS:
+            if re.search(pat, line, flags=re.IGNORECASE):
+                errors.append(f"Line {lineno}: Chatbot wrapper phrase detected ({line.strip()[:48]!r}); remove conversational filler from wiki prose.")
+
+    slop_pat = re.compile(r"\b(" + "|".join(re.escape(w) for w in AI_SLOP_WORDS) + r")\b", flags=re.IGNORECASE)
+    found_slop = sorted({m.group(1).lower() for m in slop_pat.finditer(stripped)})
+    if found_slop:
+        warnings.append(f"AI-slop puffery/filler word(s) found ({', '.join(found_slop)}); replace with plain, specific technical language.")
+
+    if re.search(r"\bnot\s+just\b.{1,80}\bbut\s+also\b", stripped, flags=re.IGNORECASE | re.DOTALL):
+        warnings.append("Staged 'not just ... but also' contrast detected; state the technical fact directly.")
+
+    em_dash_count = stripped.count("\u2014")
+    if em_dash_count > 2:
+        warnings.append(f"Found {em_dash_count} em dashes; keep punctuation plain (commas, colons, parentheses, or separate sentences).")
+
+    # 9. Forbidden Wikipedia-only templates
     templates = extract_template_names(text)
     for tpl in sorted(templates):
         low = tpl.lower()
         if low in FORBIDDEN_TEMPLATES:
             errors.append(f"Template {{{{{tpl}}}}}: {FORBIDDEN_TEMPLATES[low]}")
 
-    # 9. Optional live template verification
+    # 10. Optional live template verification
     if args.verify_templates and templates:
         titles = [f"Template:{t}" for t in sorted(templates) if t.lower() not in FORBIDDEN_TEMPLATES]
         if titles:

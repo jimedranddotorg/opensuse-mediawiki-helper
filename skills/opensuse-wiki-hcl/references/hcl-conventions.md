@@ -19,7 +19,7 @@ Check existing pages in namespace `106` before creating new ones:
 
 ## Recommended Hardware Identification Commands
 
-When guiding contributors to gather accurate hardware specs for an `HCL:` entry, use safe non-root commands:
+When asking contributors to gather specs for an `HCL:` row, use safe non-root commands:
 
 ```wikitext
 {{Usershell|command=lspci -nn}}
@@ -27,12 +27,12 @@ When guiding contributors to gather accurate hardware specs for an `HCL:` entry,
 {{Usershell|command=uname -r}}
 ```
 
-Capture:
-1. **Vendor & Exact Model** (note regional SKU differences if relevant, e.g., Wi-Fi card or GPU variant).
-2. **PCI / USB ID** (e.g., `8086:2725`, `046d:0825`) so users can match chipsets even under rebranded names.
-3. **openSUSE Release & Kernel** (e.g., `Tumbleweed (kernel 6.12)`, `Leap 15.6`).
-4. **Compatibility Status**: `Working` (out of the box), `Partial` (needs configuration or has minor limitations), or `Unsupported`.
-5. **Driver / Firmware & Notes**: Kernel module (`iwlwifi`, `amdgpu`, `usblp`), required firmware package (`kernel-firmware-*`), `{{Bug|number}}`, and `[[SDB:...]]` workaround link.
+Record:
+1. **Vendor & Exact Model** (note regional SKU differences if a laptop ships with different Wi-Fi or GPU cards).
+2. **PCI / USB ID** (for example, `8086:2725`, `046d:0825`) so readers can identify chipsets across rebranded hardware.
+3. **openSUSE Release & Kernel** (such as `Tumbleweed (kernel 6.12)` or `Leap 15.6`).
+4. **Compatibility Status**: `Working` (out of the box), `Partial` (needs configuration or has minor gaps), or `Unsupported`.
+5. **Driver / Firmware & Notes**: Kernel module (`iwlwifi`, `amdgpu`, `usblp`), firmware package (`kernel-firmware-*`), `{{Bug|number}}`, and `[[SDB:...]]` workaround link.
 
 ## Standard `HCL:` Compatibility Table Skeleton
 
@@ -58,4 +58,4 @@ Capture:
 ```
 
 ## Categorization Note
-- `Category:HCL` does **not** exist on `en.opensuse.org`. Use `[[Category:Hardware]]` and verify any device-specific subcategory with `python3 ../opensuse-wiki-writing/scripts/wiki_lookup.py categories "Hardware"`.
+- `Category:HCL` does not exist on `en.opensuse.org`. Use `[[Category:Hardware]]` and check device-specific subcategories with `python3 ../opensuse-wiki-writing/scripts/wiki_lookup.py categories "Hardware"`.

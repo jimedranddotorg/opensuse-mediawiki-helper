@@ -5,31 +5,28 @@ description: "Author, update, and audit openSUSE Support Database (SDB:) HOWTO a
 
 # openSUSE Support Database (`SDB:`) Authoring
 
-Write, modernize, and verify **Support Database (`SDB:`)** articles on `en.opensuse.org` in full compliance with `SDB:Howto`, `Template:SDB article`, `Help:Style`, and `Help:Namespace`.
+Write, modernize, and check **Support Database (`SDB:`)** guides on `en.opensuse.org` following `SDB:Howto`, `Template:SDB article`, `Help:Style`, and `Help:Namespace`.
 
-## Workflow & Completion Criteria
+## Steps
 
-Follow these steps in order:
+1. **Check namespace fit and existing `SDB:` guides.**
+   `SDB:` is for troubleshooting, HOWTOs, bug workarounds, hardware/driver setup, and third-party or unsupported procedures (Packman, OBS `home:*`, `opi`, proprietary drivers). Standard supported distribution overview pages belong in `Main` instead.
+   Search namespace `100` before creating a new page:
+   `python3 ../opensuse-wiki-writing/scripts/wiki_lookup.py search "<topic>" --namespace 100`
 
-1. **Confirm `SDB:` namespace fit and check existing HOWTOs**:
-   - Use `SDB:` for troubleshooting, HOWTOs, bug workarounds, hardware/driver setup, and third-party/unsupported procedures (Packman, OBS `home:*`, `opi`, proprietary drivers). Standard supported distribution overview pages belong in the `Main` namespace instead.
-   - Search existing `SDB:` pages before drafting to avoid duplicating effort:
-     `python3 ../opensuse-wiki-writing/scripts/wiki_lookup.py search "<topic>" --namespace 100`
-   - *Completion criterion*: Exact `SDB:<Clear short title>` confirmed with no duplicate existing article.
+2. **Pick the structure and distro coverage.**
+   Read [`references/sdb-structure-and-safety.md`](references/sdb-structure-and-safety.md) and choose one of the two `SDB:Howto` layouts:
+   - **Situation / Procedure / See also** for task HOWTOs
+   - **Symptom / Cause / Solution / See also** for fault diagnosis
+   When commands differ between mutable systems (`Tumbleweed`, `Slowroll`, `Leap 15.6/16.0` using `zypper`) and immutable systems (`MicroOS`, `Aeon`, `Kalpa` using `transactional-update` + reboot, Flatpak, or Distrobox), split them into clear subsections.
 
-2. **Consult [`references/sdb-structure-and-safety.md`](references/sdb-structure-and-safety.md)**:
-   - Choose the right `SDB:Howto` structure: **Situation → Procedure → See also** (task/HOWTO) or **Symptom → Cause → Solution → See also** (fault diagnosis).
-   - Apply the dual-platform rule when procedures differ between **mutable** (`Tumbleweed`, `Slowroll`, `Leap 15.6/16.0` using `zypper`) and **immutable** (`MicroOS`, `Aeon`, `Kalpa` using `transactional-update` + reboot / Flatpak / Distrobox).
-   - *Completion criterion*: Structure, tested versions for `{{Knowledge}}`, and distro variants are selected.
-
-3. **Draft safe, copy-paste-resilient wikitext**:
-   - Place `{{SDB navbar}}` and `{{Knowledge|...|...|...}}` at the top.
-   - Present the easiest reliable method alongside a fast CLI method in subsections (`=== Using the command line ===`). Avoid obsolete pre-systemd commands (`rc*`, `SuSEfirewall2`, `ifconfig`, `chkconfig`).
-   - Enforce inexperienced-user safety (`Help:Style`): use `/dev/sdX` (never `/dev/sda`), `<username>`, and a `{{Warning|...}}` banner before destructive root operations (`dd`, `rm -rf`, `fdisk`, `mkfs`, `wipefs`) or third-party OBS/Packman repo additions.
-   - Use `{{Usershell|command=...}}`, `{{Rootshell|command=...}}`, `{{Zypper|...}}`, or `<syntaxhighlight lang="bash">` (escaping `|` inside template params as `{{!}}`).
+3. **Draft safe, plain wikitext.**
+   - Start with `{{SDB navbar}}` and `{{Knowledge|...|...|...}}`.
+   - Show the simplest working method alongside a fast CLI method (`=== Using the command line ===`). Skip obsolete pre-systemd commands (`rc*`, `SuSEfirewall2`, `ifconfig`, `chkconfig`).
+   - Keep prose direct and practical: skip promotional filler, AI puffery, staged contrasts, and invented package names or Bugzilla IDs.
+   - Protect copy-paste readers: use `/dev/sdX` (never `/dev/sda`), `<username>`, and a `{{Warning|...}}` banner before destructive root commands (`dd`, `rm -rf`, `fdisk`, `mkfs`, `wipefs`) or third-party repo additions.
+   - Format commands with `{{Usershell|command=...}}`, `{{Rootshell|command=...}}`, `{{Zypper|...}}`, or `<syntaxhighlight lang="bash">`, escaping literal `|` inside template parameters as `{{!}}`.
    - Add verified `[[Category:SDB:...]]` lines at the bottom (`python3 ../opensuse-wiki-writing/scripts/wiki_lookup.py categories "SDB"`).
-   - *Completion criterion*: Complete `SDB:` wikitext with verified categories, no Wikipedia-only templates or `<ref>` tags, and a concise MediaWiki edit summary.
 
-4. **Lint before finishing**:
-   - Run `python3 ../opensuse-wiki-writing/scripts/wiki_lookup.py lint <draft.wiki> --verify-templates` if writing to a file, and resolve all errors and warnings.
-   - *Completion criterion*: Zero lint errors; safe placeholders, categories, and edit summary confirmed.
+4. **Lint before handing off.**
+   Run `python3 ../opensuse-wiki-writing/scripts/wiki_lookup.py lint <draft.wiki> --verify-templates` on local files, fix any errors or warnings, and include a one-line MediaWiki edit summary.

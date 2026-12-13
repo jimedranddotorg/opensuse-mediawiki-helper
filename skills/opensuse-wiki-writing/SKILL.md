@@ -1,68 +1,52 @@
 ---
 name: opensuse-wiki-writing
-description: Draft, refactor, review, and lint MediaWiki articles for openSUSE Wiki (en.opensuse.org and language subdomains) across all namespaces (Main, SDB:, Portal:, HCL:, openSUSE:, Archive:, Book:, Help:, Category:, File:, User:). Use when writing or editing openSUSE Wiki pages, converting Markdown or docs into openSUSE wikitext, verifying existing wiki pages/categories/templates via en.opensuse.org/api.php, or auditing drafts against openSUSE Help:Style and Code of Conduct.
+description: Draft, refactor, review, and lint MediaWiki articles for openSUSE Wiki (en.opensuse.org and language subdomains) across all namespaces (Main, SDB:, Portal:, HCL:, openSUSE:, Archive:, Book:, Help:, Category:, File:, User:). Use when writing or editing openSUSE Wiki pages, converting Markdown or docs into openSUSE wikitext, verifying existing wiki pages/categories/templates via en.opensuse.org/api.php, or auditing drafts against openSUSE Help:Style, Code of Conduct, and anti-AI-slop standards.
 ---
 
 # openSUSE Wiki Writing
 
-Author, refactor, and verify MediaWiki 1.37 wikitext for **openSUSE Wiki** (`en.opensuse.org` and sister language wikis). Every rule below reflects the live MediaWiki 1.37.6 installation, Chameleon (Bootstrap 4.1) skin, installed extensions, `Help:Style`, `openSUSE:Guiding principles`, and `Code of Conduct`.
+Write, edit, and check MediaWiki 1.37 wikitext for **openSUSE Wiki** (`en.opensuse.org` and sister language wikis). Rules here match the live MediaWiki 1.37.6 setup, Chameleon (Bootstrap 4.1) skin, installed extensions, `Help:Style`, `openSUSE:Guiding principles`, and `Code of Conduct`.
 
-## Workflow & Completion Criteria
+## Workflow
 
-Follow these steps in order:
+1. **Pick the namespace, title, and distro scope.**
+   Decide which namespace fits (`Main`, `SDB:`, `Portal:`, `HCL:`, `openSUSE:`, `Archive:`, `Book:`, `Help:`, `Category:`, `File:`, `User:`). Keep titles short, sentence-case, and free of CamelCase or extra colons. Note which distributions apply (`Tumbleweed`, `Slowroll`, `Leap 15.6`, `Leap 16.0`, `MicroOS`, `Aeon`, `Kalpa`) and whether the steps use mutable `zypper` or immutable `transactional-update`.
 
-1. **Identify target namespace, article type, and distro scope**:
-   - Classify the target namespace (`Main`, `SDB:`, `Portal:`, `HCL:`, `openSUSE:`, `Archive:`, `Book:`, `Help:`, `Category:`, `File:`, `User:`).
-   - Identify applicable openSUSE distributions (`Tumbleweed`, `Slowroll`, `Leap 15.6`, `Leap 16.0`, `MicroOS`, `Aeon`, `Kalpa`) and whether the target uses mutable `zypper` or immutable `transactional-update`.
-   - *Completion criterion*: Namespace, exact page title (no CamelCase, no colons inside titles outside the namespace prefix), and distro scope are established.
+2. **Check the live wiki first (read-only).**
+   Query `en.opensuse.org/api.php` (or `--lang <code>`) with [`scripts/wiki_lookup.py`](scripts/wiki_lookup.py) so you don't duplicate existing articles, invent missing templates, or add red-linked categories:
+   - `python3 scripts/wiki_lookup.py search "<topic>"` to find existing pages and `SDB:` guides.
+   - `python3 scripts/wiki_lookup.py page "<Title>"` to read the current revision before editing.
+   - `python3 scripts/wiki_lookup.py template "<Name>"` to check that a template exists before using it.
+   - `python3 scripts/wiki_lookup.py categories "<prefix>"` to pick real `[[Category:...]]` names.
 
-2. **Query the live wiki before drafting (read-only)**:
-   - Run [`scripts/wiki_lookup.py`](scripts/wiki_lookup.py) against `en.opensuse.org/api.php` (or `--lang <code>` for localized wikis) to avoid duplicating existing articles, inventing non-existent templates, or creating red-linked categories:
-     - `python3 scripts/wiki_lookup.py search "<topic>"` — check existing articles and `SDB:` HOWTOs.
-     - `python3 scripts/wiki_lookup.py page "<Title>"` — inspect an existing page before refactoring.
-     - `python3 scripts/wiki_lookup.py template "<Name>"` — confirm any non-standard template exists before transcluding it.
-     - `python3 scripts/wiki_lookup.py categories "<prefix>"` — find real `[[Category:...]]` targets.
-   - *Completion criterion*: Existing overlap checked; every planned template and category is verified (or explicitly flagged as a proposed new category with a description).
+3. **Pull in only the references you need:**
+   - MediaWiki 1.37 markup and installed vs. absent extensions (`SyntaxHighlight`, `ParserFunctions`, `CategoryTree`, `DynamicPageList`, `GitHub`; no `Cite`/`<ref>`, no `Scribunto`/Lua, no `Translate`): [`references/wikitext-syntax.md`](references/wikitext-syntax.md)
+   - `Help:Style`, `Code of Conduct`, `openSUSE:Guiding principles`, and anti-AI-slop prose rules: [`references/style-and-conduct.md`](references/style-and-conduct.md)
+   - Namespace map and verified boilerplates (`Template:Article`, `Template:SDB article`, `Template:Portal`, `Template:Application`): [`references/namespaces-and-page-types.md`](references/namespaces-and-page-types.md)
+   - Current openSUSE distros and CLI tooling (`zypper`, `transactional-update`, `opi`, OBS, Agama, YaST, Flatpak): [`references/distro-and-tooling.md`](references/distro-and-tooling.md)
+   - Specialized sibling skills when a task belongs squarely to one area: `opensuse-wiki-templates`, `opensuse-wiki-translation`, `opensuse-wiki-sdb`, `opensuse-wiki-portals`, `opensuse-wiki-hcl`, `opensuse-wiki-applications`, `opensuse-wiki-categories`, `opensuse-wiki-maintenance`, `opensuse-wiki-media-and-embeds`.
 
-3. **Consult targeted references (progressive disclosure)**:
-   - MediaWiki 1.37 syntax, tables, lists, links, installed vs. absent extensions (`SyntaxHighlight`, `ParserFunctions`, `CategoryTree`, `DynamicPageList`, `GitHub`; no `Cite`/`<ref>`, no `Scribunto`/Lua, no `Translate`) → read [`references/wikitext-syntax.md`](references/wikitext-syntax.md).
-   - Tone, headings, `openSUSE` branding, `<username>` / `sdX` safety, categorization rules, `Code of Conduct`, and `openSUSE:Guiding principles` → read [`references/style-and-conduct.md`](references/style-and-conduct.md).
-   - Namespace selection and official boilerplates (`Template:Article`, `Template:SDB article`, `Template:Portal`, `Template:Application`, `HCL:`, `Archive:`, `Book:`) → read [`references/namespaces-and-page-types.md`](references/namespaces-and-page-types.md).
-   - Current openSUSE distribution names, `zypper` vs. `transactional-update`, `opi`, OBS, Agama vs. YaST, Flatpak/Distrobox → read [`references/distro-and-tooling.md`](references/distro-and-tooling.md).
-   - Detailed template catalogs or creating/updating `Template:*` pages → use `opensuse-wiki-templates`.
-   - Translating or syncing articles across openSUSE language subdomains → use `opensuse-wiki-translation`.
-   - Dedicated `SDB:` troubleshooting/HOWTO workflows → use `opensuse-wiki-sdb`.
-   - `Portal:` Chameleon Bootstrap card layouts & subpages → use `opensuse-wiki-portals`.
-   - `HCL:` hardware compatibility tables & PCI/USB IDs → use `opensuse-wiki-hcl`.
-   - Main-namespace software pages (`AppCard`, `AppStream`, `Zypper`, `OCI`) → use `opensuse-wiki-applications`.
-   - Category design, `<categorytree>`, and `<DynamicPageList>` → use `opensuse-wiki-categories`.
-   - Maintenance banners, `Archive:`, release updates, and page validation → use `opensuse-wiki-maintenance`.
-   - Images, Tango icons, colors, `{{#github}}`, `InputBox`, RSS, and video embeds → use `opensuse-wiki-media-and-embeds`.
+4. **Draft clean, human-sounding wikitext.**
+   - Start headings at level 2 (`== Heading ==`) and place `----` before each subsequent level-2 heading.
+   - Add `{{Lowercase title}}` at the top if a main-namespace page title starts with `openSUSE`.
+   - Write plain, direct third-person technical prose (no personal pronouns `I` / `We`, no promotional puffery, no AI filler, no fabricated URLs or Bugzilla numbers).
+   - Keep commands safe for copy-paste: use `<username>` and `/dev/sdX` (never `/dev/sda`). Wrap shell snippets with `{{Usershell}}`, `{{Rootshell}}`, `{{Zypper}}`, or `<syntaxhighlight lang="bash">`, escaping literal `|` inside template parameters as `{{!}}` and using `command=` when `=` appears.
+   - Put sources in inline external links `[https://... Label]` or under `== External links ==`. Never emit `<ref>`, `<references/>`, `{{cite web}}`, or `{{reflist}}`.
+   - Put verified `[[Category:...]]` lines at the bottom (one per line), followed by interwiki links if applicable.
 
-4. **Draft the wikitext**:
-   - Start headings at level 2 (`== Heading ==`) and insert a horizontal rule (`----`) before each subsequent level-2 heading.
-   - Place `{{Lowercase title}}` at the top if the page title begins with `openSUSE`.
-   - Use neutral, concise, welcoming third-person prose compliant with the openSUSE Code of Conduct (avoid personal pronouns `I` / `We` in technical articles).
-   - Use safe placeholders (`<username>`, `/dev/sdX`, never `/dev/sda`) in all shell examples; wrap commands with `{{Usershell}}`, `{{Rootshell}}`, `{{Zypper}}`, or `<syntaxhighlight lang="bash">` (escaping literal `|` inside template parameters as `{{!}}` and using `command=` when `=` appears).
-   - Express references as inline external links `[https://... Label]` or under `== External links ==` (never `<ref>`, `<references/>`, `{{cite web}}`, or `{{reflist}}`, because the `Cite` extension is not installed on `en.opensuse.org`).
-   - Add one or more verified `[[Category:...]]` lines at the bottom (one per line), followed by interwiki links (if any).
-   - *Completion criterion*: Complete, copy-paste-ready wikitext draft with categories and no placeholder stubs unless explicitly requested.
+5. **Lint and run the pre-publish check.**
+   Run `python3 scripts/wiki_lookup.py lint <draft.wiki> --verify-templates` on local drafts and clear every error and warning. Before returning the draft, verify all six gates:
+   - [ ] Headings start at `==`, `----` separates level-2 sections, no links inside headings, no `About`/`Introduction` first heading, exact `openSUSE` spelling.
+   - [ ] Prose reads like a human technical doc: zero AI puffery, zero staged `not just X, but also Y` phrasing, zero chatbot wrappers, and zero invented package names or bug IDs.
+   - [ ] Neutral, respectful tone per `Code of Conduct`; root commands use safe placeholders (`sdX`, `<username>`) with `{{Warning}}` before destructive steps.
+   - [ ] Every `{{Template}}` exists on `en.opensuse.org`; no Wikipedia-only templates or absent extension tags (`<ref>`, `<translate>`, `{{#invoke:}}`).
+   - [ ] At least one verified `[[Category:...]]` appears at the bottom (one per line).
+   - [ ] A concise MediaWiki edit summary accompanies the draft.
 
-5. **Lint and run the mandatory pre-publish checklist**:
-   - Run `python3 scripts/wiki_lookup.py lint <draft.wiki> --verify-templates` on local drafts whenever a file is available, and fix every reported issue.
-   - Confirm every gate passes before delivering the final output:
-     - [ ] **Style & headings**: Level-2 (`==`) top headings only, `----` before level-2 sections, no links in headings, no `About`/`Introduction` first heading, exact `openSUSE` spelling (and `{{Lowercase title}}` when title starts with `openSUSE`).
-     - [ ] **Conduct & safety**: Neutral, inclusive, respectful tone per `Code of Conduct`; root commands use safe placeholders (`sdX`, `<username>`) with `{{Warning}}` where destructive.
-     - [ ] **Verified templates & extensions**: Every `{{Template}}` exists on `en.opensuse.org`; zero Wikipedia-only templates (`{{cite web}}`, `{{reflist}}`, `{{infobox ...}}`) and zero absent extension tags (`<ref>`, `<translate>`).
-     - [ ] **Categories & links**: At least one verified `[[Category:...]]` at the bottom (one per line); internal links avoid unnecessary red links unless intentionally marking wanted pages.
-     - [ ] **Edit summary included**: Provide a concise, informative MediaWiki **Edit summary** with every draft so the author can paste it directly when saving.
-   - *Completion criterion*: All 5 checklist gates verified and a concise MediaWiki edit summary accompanies the wikitext.
+## What to Return
 
-## Output Contract
-
-Always return:
-1. **Target page & namespace** (recommended exact title).
-2. **Complete wikitext** in a fenced `wikitext` code block, ready to paste into the MediaWiki editor.
-3. **Suggested categories** (noting whether each was verified via `en.opensuse.org/api.php`).
-4. **MediaWiki edit summary** (one clear line describing what was added/changed and why).
-5. **Pre-publish verification notes** (any warnings, unverified templates, or distro caveats).
+1. Target namespace and exact recommended page title.
+2. Complete wikitext in a fenced `wikitext` block ready to paste into the editor.
+3. Suggested categories (marking which ones were verified via `en.opensuse.org/api.php`).
+4. One-line MediaWiki edit summary.
+5. Short verification notes for any open TODOs, unverified templates, or distro caveats.

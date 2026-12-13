@@ -5,26 +5,21 @@ description: Author and update Hardware Compatibility List (HCL:) pages and devi
 
 # openSUSE Hardware Compatibility List (`HCL:`)
 
-Document hardware compatibility reports and maintain structured device matrices in the **`HCL:`** namespace (namespace ID `106`) on `en.opensuse.org`.
+Document hardware compatibility reports and maintain device tables in the **`HCL:`** namespace (namespace ID `106`) on `en.opensuse.org`.
 
-## Workflow & Completion Criteria
+## Steps
 
-Follow these steps in order:
+1. **Locate the existing `HCL:` page first.**
+   Most device classes already have dedicated index pages (`HCL:Laptops`, `HCL:Network (Wireless)`, `HCL:Printers`, `HCL:Scanners`, `HCL:Web cameras`, `HCL:Motherboards`, `HCL:Monitors`, `HCL:Keyboards`, `HCL:RAID`, `HCL:Digital cameras`, `HCL:TV`). Inspect the live page before drafting:
+   - `python3 ../opensuse-wiki-writing/scripts/wiki_lookup.py search "<device type>" --namespace 106`
+   - `python3 ../opensuse-wiki-writing/scripts/wiki_lookup.py page "HCL:<Page>"`
 
-1. **Locate the existing `HCL:` category page**:
-   - Search the `HCL:` namespace before creating a new page — most hardware classes already have dedicated index pages (`HCL:Laptops`, `HCL:Network (Wireless)`, `HCL:Printers`, `HCL:Scanners`, `HCL:Web cameras`, `HCL:Motherboards`, `HCL:Monitors`, `HCL:Keyboards`, `HCL:RAID`, `HCL:Digital cameras`, `HCL:TV`):
-     `python3 ../opensuse-wiki-writing/scripts/wiki_lookup.py search "<device type>" --namespace 106`
-     `python3 ../opensuse-wiki-writing/scripts/wiki_lookup.py page "HCL:<Page>"`
-   - *Completion criterion*: Target `HCL:` page (or vendor subpage) and its existing table schema are inspected.
+2. **Match existing table columns and collect concrete hardware IDs.**
+   Read [`references/hcl-conventions.md`](references/hcl-conventions.md). Reuse the page's navigation templates (`{{Navigation_Hardware}}`, `{{Navigation_Laptops}}`, etc.) and record exact identifiers (`lspci -nn`, `lsusb`, `uname -r`, openSUSE release, kernel module, firmware package). Never guess PCI/USB IDs or Bugzilla numbers; mark unknown fields for the hardware owner to fill in.
 
-2. **Consult [`references/hcl-conventions.md`](references/hcl-conventions.md)**:
-   - Match the existing page's navigation templates (`{{Navigation_Hardware}}`, `{{Navigation_Laptops}}`, etc.) and table column layout.
-   - Collect unambiguous hardware identifiers (`lspci -nn`, `lsusb`, `uname -r`, openSUSE release, driver/kernel module, firmware package).
-   - *Completion criterion*: Hardware IDs, openSUSE release, kernel/driver, and compatibility status are structured cleanly.
-
-3. **Draft the `HCL:` entry or page**:
-   - State exact openSUSE version (`Tumbleweed`, `Leap 15.6`, `Leap 16.0`, `MicroOS`) and kernel version if behavior depends on a recent kernel or firmware update.
-   - Note regional hardware revisions if a laptop/device model ships with varying Wi-Fi or GPU chipsets.
-   - Link known defects with `{{Bug|number}}` and setup workarounds with `[[SDB:...]]` rather than pasting long troubleshooting tutorials directly into an `HCL:` table cell.
-   - Categorize under verified hardware categories such as `[[Category:Hardware]]` (note: `Category:HCL` does **not** exist on `en.opensuse.org` — verify subcategories via `wiki_lookup.py categories`).
-   - *Completion criterion*: Clean wikitext table/page matching target `HCL:` schema, verified category, and concise MediaWiki edit summary.
+3. **Draft the `HCL:` entry or table.**
+   - Name the tested openSUSE release (`Tumbleweed`, `Leap 15.6`, `Leap 16.0`, `MicroOS`) and kernel version whenever driver support depends on a recent kernel or firmware update.
+   - Note regional hardware revisions if a laptop or adapter ships with different Wi-Fi or GPU chipsets under the same model name.
+   - Link defects with `{{Bug|number}}` and setup workarounds with `[[SDB:...]]` instead of stuffing long troubleshooting guides into a table cell.
+   - Categorize under verified hardware categories such as `[[Category:Hardware]]` (`Category:HCL` does not exist on `en.opensuse.org`; check subcategories via `wiki_lookup.py categories`).
+   - Ship the finished wikitext with a short MediaWiki edit summary.

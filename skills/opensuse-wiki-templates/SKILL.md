@@ -5,35 +5,28 @@ description: Select, invoke, maintain, and author MediaWiki templates for openSU
 
 # openSUSE Wiki Templates
 
-Select verified **openSUSE Wiki** templates and author or maintain `Template:*` pages in full compliance with `Help:Template`, `Help:Standard templates`, `Help:Icon`, and `Help:Colors` on `en.opensuse.org` (MediaWiki 1.37.6 + Chameleon Bootstrap 4.1 + `ParserFunctions`, no Scribunto/Lua).
+Pick verified **openSUSE Wiki** templates and author or maintain `Template:*` pages following `Help:Template`, `Help:Standard templates`, `Help:Icon`, and `Help:Colors` on `en.opensuse.org` (MediaWiki 1.37.6, Chameleon Bootstrap 4.1, and `ParserFunctions`; no Scribunto/Lua).
 
-## Workflow & Completion Criteria
+## Workflow
 
-Follow these steps in order:
+1. **Reuse an existing verified template first.**
+   `Help:Template` warns against creating new templates whenever an existing template, a category, or a `== See also ==` list already does the job. New templates are normally limited to navigation bars (`Category:Navigational bars`) or recurring multi-page blocks agreed with `openSUSE:Wiki team`.
+   - Look up verified callouts, shell boxes, maintenance banners, cards, resource links, and navbars in [`references/standard-templates.md`](references/standard-templates.md).
+   - Before using any template outside that catalog, check that it exists on the live wiki:
+     `python3 ../opensuse-wiki-writing/scripts/wiki_lookup.py template <Name>`
 
-1. **Reuse an existing verified template first**:
-   - `Help:Template` carries an explicit warning: **do not create a new template** when an existing template (or a simple category / `== See also ==` list) solves the need. The primary legitimate reason to create a new template is a new navigation bar (`Category:Navigational bars`) or a proven recurring multi-page pattern.
-   - Consult [`references/standard-templates.md`](references/standard-templates.md) for the live-verified catalog of callouts, shell boxes, maintenance banners, application/portal cards, resource links, and navbars.
-   - Verify any template not listed in the catalog before transcluding it via `en.opensuse.org/api.php` (or `python3 ../opensuse-wiki-writing/scripts/wiki_lookup.py template <Name>`).
-   - *Completion criterion*: Either a verified existing template is selected with exact parameter names, or the need for a new `Template:*` page is explicitly justified.
+2. **Avoid wikitext parameter traps.**
+   - Escape any literal pipe (`|`) inside a template parameter value as `{{!}}` (common in shell pipelines inside `{{Usershell}}` and `{{Rootshell}}`).
+   - Use named parameters (`command=...`, `1=...`) whenever the value contains `=` (for example, `dd if=... of=/dev/sdX` or `KEY=VALUE`).
+   - Do not use Wikipedia-only templates (`{{cite web}}`, `{{reflist}}`, `{{infobox ...}}`, `{{main}}`, `{{see also}}`, `{{cn}}`); none of them exist on `en.opensuse.org`.
 
-2. **Invoke templates safely (wikitext pitfalls)**:
-   - Escape any literal pipe (`|`) inside a template parameter value as `{{!}}` (especially common in `{{Usershell}}` / `{{Rootshell}}` shell pipelines).
-   - Use named parameters (e.g., `command=...`, `1=...`) whenever a parameter value contains `=` (such as `dd if=... of=/dev/sdX` or `KEY=VALUE`).
-   - Never transclude Wikipedia-only templates (`{{cite web}}`, `{{reflist}}`, `{{infobox ...}}`, `{{main}}`, `{{see also}}`, `{{cn}}`) — they do not exist on `en.opensuse.org`.
-   - *Completion criterion*: Every template invocation uses verified parameter names and properly escapes `|` and `=`.
+3. **Author or update a `Template:*` page (only when justified).**
+   Read [`references/authoring-and-doc.md`](references/authoring-and-doc.md) first, then follow `Help:Template` rules:
+   - Prefix with `Template:`, use sentence case, and separate words with spaces instead of CamelCase.
+   - Use standard Tango icons (`Help:Icon`) sized at `32px` (or `48px`/`64px` only on large blocks; set `style="width:32px"` on table cells) with `|link=`.
+   - Default to `width:100%` (unless intentionally designing a floating card like `{{AppCard}}`) and keep body text left-aligned.
+   - Write conditional logic with `ParserFunctions` (`{{#if:}}`, `{{#ifeq:}}`, `{{#switch:}}`) and style with Chameleon Bootstrap 4.1 classes (`alert`, `card`, `row`, `col-md-*`, `table`). Never use Scribunto `{{#invoke:}}` or `<templatestyles>`.
+   - Wrap transcluded markup in `<onlyinclude>...</onlyinclude>` and keep documentation and template categories inside `<noinclude>...</noinclude>`.
 
-3. **Author or modify a `Template:*` page (only when justified)**:
-   - Read [`references/authoring-and-doc.md`](references/authoring-and-doc.md) before writing template source.
-   - Enforce `Help:Template` layout rules:
-     - Title starts with `Template:`, sentence case, spaces instead of CamelCase.
-     - Standard icons from `Help:Icon` (Tango set) sized at `32px` (or `48px`/`64px` only for large boxes; set `style="width:32px"` in table cells).
-     - `width:100%` container width (or verify text flow for floating cards like `{{AppCard}}`) and **left-aligned** body text.
-     - Use `ParserFunctions` (`{{#if:}}`, `{{#ifeq:}}`, `{{#switch:}}`) and Bootstrap 4.1 Chameleon classes (`alert`, `card`, `row`, `col-md-*`, `table`) — never Scribunto `{{#invoke:}}` or `<templatestyles>`.
-     - Wrap transcluded markup cleanly in `<onlyinclude>...</onlyinclude>` or separate metadata with `<noinclude>...</noinclude>`.
-   - *Completion criterion*: Template source follows `Help:Template` styling, uses only installed extensions, and isolates documentation/categories inside `<noinclude>`.
-
-4. **Author the mandatory `/doc` subpage**:
-   - Every openSUSE Wiki template **must** have a companion `Template:<Name>/doc` subpage transcluded inside `<noinclude>{{{{PAGENAME}}/doc}}</noinclude>` (or `{{{{FULLPAGENAME}}/doc}}` for boilerplate templates).
-   - Include `Code:`, `Description:`, `Where:`, `Related templates:` (plus `Parameters` and `Examples` for parameterized templates), and categorize the `/doc` subpage in `<noinclude>[[Category:Template documentation]]</noinclude>`.
-   - *Completion criterion*: Both `Template:<Name>` and `Template:<Name>/doc` are provided with matching categories and a concise MediaWiki edit summary.
+4. **Include the mandatory `/doc` subpage.**
+   Every template on `en.opensuse.org` needs a companion `Template:<Name>/doc` subpage transcluded inside `<noinclude>{{{{PAGENAME}}/doc}}</noinclude>` (or `{{{{FULLPAGENAME}}/doc}}` for boilerplates). Document `Code:`, `Description:`, `Where:`, `Related templates:`, parameters, and working examples, and categorize `/doc` inside `<noinclude>[[Category:Template documentation]]</noinclude>`. Return both pages with a short MediaWiki edit summary.

@@ -4,9 +4,9 @@ Verified live against `en.opensuse.org/api.php?action=query&meta=siteinfo&siprop
 
 ## Architecture Overview
 
-- openSUSE Wiki runs **independent MediaWiki instances per language subdomain** rather than a single multilingual wiki using the Wikimedia `Translate` extension.
-- Coordination documentation lives at `languages.opensuse.org/Help:Translation` (referenced by `en.opensuse.org/Help:Translation`).
-- Because each language wiki has its own database, **pages, templates, categories, and namespaces are separate** per subdomain (e.g., German uses `Vorlage:` / `Kategorie:` / `Hilfe:`, Italian uses `Aiuto:`, Russian uses `Справка:` / `Шаблон:`, Spanish uses `Ayuda:`).
+- openSUSE Wiki runs **separate MediaWiki instances per language subdomain** rather than a single multilingual wiki using the Wikimedia `Translate` extension.
+- Coordination guidelines live at `languages.opensuse.org/Help:Translation` (linked from `en.opensuse.org/Help:Translation`).
+- Each language subdomain has its own database, so **pages, templates, categories, and localized namespaces are independent** (for example, German uses `Vorlage:` / `Kategorie:` / `Hilfe:`, Italian uses `Aiuto:`, Russian uses `Справка:` / `Шаблон:`, Spanish uses `Ayuda:`).
 
 ## Verified openSUSE Interwiki Prefixes (`en.opensuse.org`)
 
@@ -38,12 +38,12 @@ Live prefixes pointing to `*.opensuse.org` in `en.opensuse.org`'s `interwikimap`
 | `zh` | `zh.opensuse.org` | Chinese (Simplified/Traditional) |
 | `zh-tw` | `zh-tw.opensuse.org` | Traditional Chinese (繁體中文) |
 
-> **Unregistered languages (e.g., `id` / Indonesian)**: Notice that `id` is **not** currently in `en.opensuse.org`'s `interwikimap`. Always verify with `python3 ../opensuse-wiki-writing/scripts/wiki_lookup.py interwikis` before emitting `[[<lang>:...]]` interwiki syntax — if a prefix is not registered on the source wiki, `[[id:Title]]` renders as a broken red internal link instead of a sidebar language link. For languages without an active subdomain or registered interwiki prefix, check `languages.opensuse.org` or link via standard external URL `[https://...]` if hosted elsewhere.
+> **Unregistered languages (such as `id` / Indonesian)**: `id` is not currently in `en.opensuse.org`'s `interwikimap`. Check `python3 ../opensuse-wiki-writing/scripts/wiki_lookup.py interwikis` before writing `[[<lang>:...]]`; an unregistered prefix turns into a broken red internal link instead of a sidebar language link. For languages without a registered subdomain prefix, check `languages.opensuse.org` or link via an external URL `[https://...]`.
 
 ## Interwiki Link Conventions
 
 ### Manual Interwiki Links (Preferred when Titles Differ)
-Place at the very bottom of the page, after all `[[Category:...]]` lines, sorted alphabetically by prefix:
+Put interwiki links at the bottom of the page after all `[[Category:...]]` lines, sorted alphabetically by prefix:
 
 ```wikitext
 [[Category:Wiki styling help]]
@@ -55,11 +55,11 @@ Place at the very bottom of the page, after all `[[Category:...]]` lines, sorted
 ```
 
 ### Inline Cross-Wiki Links (Leading Colon)
-To link to another language wiki *inside* prose without adding a sidebar language entry, prefix with a leading colon:
+To link to another language wiki inside prose without creating a sidebar language link, add a leading colon:
 - `[[:en:Help:Style|English Style Guide]]`
 - `[[:de:SDB:NVIDIA-Treiber|German SDB guide]]`
 
 ### `{{IW}}` Template (Identical Titles Only)
-`en.opensuse.org` provides `{{IW}}` (and `{{IW|Page name}}`) to emit a bulk list of language interwiki links automatically.
-- **Only use `{{IW}}`** when the exact same untranslated page title is used across localized wikis (common for brand/software names like `Firefox`, `Docker`, `SDB:Zypper`, or shared templates).
-- **Never use `{{IW}}`** when localized wikis translate the title (e.g., `Help:Style` → `de:Hilfe:Stil`, `it:Aiuto:Stile`). Use explicit `[[lang:Localized Title]]` lines instead.
+`en.opensuse.org` provides `{{IW}}` (and `{{IW|Page name}}`) to generate a standard set of interwiki links automatically.
+- Use `{{IW}}` only when every linked wiki keeps the exact same untranslated page title (common for software names like `Firefox`, `Docker`, `SDB:Zypper`, or shared templates).
+- Do not use `{{IW}}` when titles are translated (`Help:Style` vs. `de:Hilfe:Stil` or `it:Aiuto:Stile`). Write explicit `[[lang:Localized Title]]` lines instead.

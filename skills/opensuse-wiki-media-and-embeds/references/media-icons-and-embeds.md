@@ -14,7 +14,7 @@ Verified live against `Help:Icon`, `Help:Colors`, `Help:Content elements`, `Help
 
 ## Standard Tango Icons (`Help:Icon`)
 
-Always size at `32px` (or `48px`/`64px` only in large feature blocks) and add `|link=`:
+Size standard icons at `32px` (or `48px`/`64px` only in large feature blocks) and include `|link=`:
 - **Namespaces**: `File:Icon-community.png`, `File:Icon-distribution.png`, `File:Icon-wiki.png`
 - **Actions**: `File:Icon-checked.png`, `File:Icon-cross.png`, `File:Icon-obsolete.png`, `File:Icon-cleanup.png`, `File:Icon-expand.png`, `File:Icon-merge.png`, `File:Icon-localize.png`
 - **Hints**: `File:Icon-info.png`, `File:Icon-warning.png`, `File:Icon-forbidden.png`, `File:Icon-help.png`, `File:Icon-manual.png`
@@ -75,9 +75,9 @@ buttonlabel=Create SDB article
 ```wikitext
 <rss max="5" date="M d">https://planet.opensuse.org/global/rss20.xml</rss>
 ```
-**Important**: `<rss>` does **not** follow HTTP redirects — always supply the direct canonical feed URL.
+**Important**: `<rss>` does not follow HTTP redirects, so always pass the direct canonical feed URL.
 
-## Video Embeds (`Help:Video` — `VideoFlash` Extension)
+## Video Embeds (`Help:Video`, `VideoFlash` Extension)
 
 - **YouTube**: `<videoflash type="youtube">VideoID</videoflash>` (pass only the video ID from `?v=...`, not the full URL)
 - **Vimeo**: `<videoflash type="vimeo">VideoID</videoflash>`

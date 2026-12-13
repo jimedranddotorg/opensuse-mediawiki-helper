@@ -16,7 +16,7 @@ Verified against `en.opensuse.org/api.php?action=query&meta=siteinfo&siprop=name
 | `14` | `Category` | `Category talk` (15) | Topic grouping pages (top manual description + automatic member listing). Used by `CategoryTree` and `DynamicPageList`. |
 | `100` | `SDB` | `SDB Talk` (101) | **Support Database**: HOWTOs, troubleshooting, bug workarounds, third-party/unsupported procedures, hardware/driver fixes (e.g., `SDB:NVIDIA drivers`). |
 | `102` | `Portal` | `Portal Talk` (103) | Topic landing pages organized with Chameleon/Bootstrap `{{Card}}` boxes and modular subpages (`/Intro`, `/Topics`, `/News`, `/TODO`, `/Navigation`). |
-| `104` | `Archive` | `Archive Talk` (105) | Historical snapshots of pages that undergo major release rewrites (e.g., old `Product highlights`) or retired content preserved for reference — **not** for routine version history (MediaWiki history handles that). |
+| `104` | `Archive` | `Archive Talk` (105) | Historical snapshots of pages that undergo major release rewrites (e.g., old `Product highlights`) or retired content preserved for reference; not for routine version history (MediaWiki history handles that). |
 | `106` | `HCL` | `HCL Talk` (107) | **Hardware Compatibility List**: Structured compatibility tables and reports for laptops, printers, Wi-Fi adapters, motherboards, scanners, webcams, etc. (e.g., `HCL:Laptops`, `HCL:Network (Wireless)`). |
 | `110` | `Book` | `Book Talk` (111) | Structured multi-page book collections and compiled chapter indexes. |
 
