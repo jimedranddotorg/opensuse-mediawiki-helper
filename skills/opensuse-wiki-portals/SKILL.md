@@ -1,6 +1,6 @@
 ---
 name: opensuse-wiki-portals
-description: Create, structure, and maintain Portal: pages and modular portal subpages on openSUSE Wiki (en.opensuse.org). Use when bootstrapping a new Portal:<Topic> with Template:Portal, arranging Chameleon Bootstrap 4.1 Card layouts, wiring /Intro /Topics /News /TODO /Navigation /Screenshots subpages, or embedding RSS feeds in portals.
+description: "Create, structure, and maintain Portal: pages and modular portal subpages on openSUSE Wiki (en.opensuse.org). Use when bootstrapping a new Portal:<Topic> with Template:Portal, arranging Chameleon Bootstrap 4.1 Card layouts, wiring /Intro /Topics /News /TODO /Navigation /Screenshots subpages, or embedding RSS feeds in portals."
 ---
 
 # openSUSE Wiki Portals (`Portal:`)

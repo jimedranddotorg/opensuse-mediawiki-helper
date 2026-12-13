@@ -1,6 +1,6 @@
 ---
 name: opensuse-wiki-sdb
-description: Author, update, and audit openSUSE Support Database (SDB:) HOWTO and troubleshooting articles on en.opensuse.org. Use when writing or refactoring SDB: pages, bug workarounds, driver/codec/third-party repo guides, dual zypper and transactional-update procedures, or verifying SDB: structure and root-command safety.
+description: "Author, update, and audit openSUSE Support Database (SDB:) HOWTO and troubleshooting articles on en.opensuse.org. Use when writing or refactoring SDB: pages, bug workarounds, driver/codec/third-party repo guides, dual zypper and transactional-update procedures, or verifying SDB: structure and root-command safety."
 ---
 
 # openSUSE Support Database (`SDB:`) Authoring
